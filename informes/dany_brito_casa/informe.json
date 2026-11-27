@@ -1,0 +1,45 @@
+{
+ "nombre": "Res. Dany Brito (Casa)",
+ "kwp": 7.44,
+ "tarifa": "BTS-1",
+ "hasta": "2026-10",
+ "plataforma": "Deye Cloud",
+ "archivo": "Informe_Gen_vs_Consumo_Res_Dany_Brito_Casa.pdf",
+ "etiqueta_consumo": "Consumo de la vivienda",
+ "datos_cliente": [
+  ["Cliente", "Res. Dany Brito (Casa)"],
+  ["Distribuidora y tarifa", "Tarifa BTS-1 (residencial)"],
+  ["Potencia instalada", "7.44 kWp (Deye Cloud registra 8.0 kWp)"],
+  ["Plataforma de monitoreo", "Deye Cloud, con smart meter (mide el consumo total)"],
+  ["Puesta en marcha", "Agosto 2026"]
+ ],
+ "resumen": [
+  "El sistema fotovoltaico de 7.44 kWp funciona correctamente. En septiembre y octubre 2026, los dos primeros meses completos de operación, generó 1,769 kWh, un 91.8% de lo esperado para esos meses (1,926 kWh). Octubre ya estuvo por encima de lo esperado (973 kWh, 104.6%); septiembre quedó en 79.9%.",
+  "En esos dos meses la vivienda consumió 2,343 kWh, unos 1,170 kWh al mes, por lo que el sistema cubrió el 75.5% del consumo. Con medición neta quedaron 574 kWh por facturar. Con la tarifa BTS-1, la factura estimada de energía bajó de RD$33,148 a RD$4,840 en los dos meses: un ahorro de RD$28,307.",
+  "Lo que todavía se paga se debe al consumo de la vivienda, que es mayor que lo que el sistema puede generar, no a una falla del sistema. Como solo hay dos meses completos de datos, este informe es preliminar."
+ ],
+ "texto_grafico": [
+  "El consumo de la vivienda se mantiene por encima de la generación en todos los meses. La generación de septiembre quedó algo por debajo de la curva esperada y la de octubre la superó. Agosto 2026 (gris) es el mes de puesta en marcha y se excluye de las comparaciones."
+ ],
+ "texto_origen": [
+  "Durante el día la vivienda usa directamente la mayor parte de lo que generan los paneles (1,400 kWh en septiembre y octubre); 370 kWh se inyectaron a la red como crédito. En la noche y en horas de poco sol la vivienda toma energía de la red (943 kWh en el período), y solo una parte se compensa con ese crédito."
+ ],
+ "texto_meses_bajos": null,
+ "observaciones": [
+  "Agosto 2026 es el mes de puesta en marcha (360 kWh registrados, sin inyección a la red) y no representa un mes completo.",
+  "Septiembre generó 796 kWh (79.9% de lo esperado) e inyectó solo 57 kWh, mientras que octubre generó 973 kWh e inyectó 313 kWh. Puede deberse a días nublados, a ajustes posteriores a la puesta en marcha o a una limitación de inyección configurada en el inversor durante esas semanas; conviene revisar las alarmas y la configuración de septiembre en Deye Cloud.",
+  "El consumo de la vivienda es alto (1,211 kWh en septiembre y 1,132 kWh en octubre). En la tarifa BTS-1, cuando el consumo pasa de 700 kWh todos los kWh se cobran a RD$14.04, por lo que reducir el consumo neto por debajo de ese umbral tiene un gran efecto en la factura."
+ ],
+ "conclusiones": [
+  "El sistema genera según lo esperado: 91.8% en sus dos primeros meses completos y 104.6% en octubre.",
+  "Cubre el 75.5% del consumo de la vivienda; el resto se debe a que el consumo supera la capacidad del sistema.",
+  "Ahorro estimado de RD$28,307 en septiembre y octubre (factura de energía de RD$33,148 sin FV frente a RD$4,840 con FV)."
+ ],
+ "recomendaciones": [
+  "Revisar en Deye Cloud las alarmas y la configuración de inyección de septiembre 2026 para descartar una limitación del inversor.",
+  "Gestionar el consumo: usar los equipos de mayor consumo (aire acondicionado, bomba, lavadora, calentador) en horas de sol, cuando la energía viene directo de los paneles.",
+  "Si se quiere cubrir todo el consumo, evaluar una ampliación de unos 2 kWp (unos 4 módulos de 580 Wp), sujeta a la capacidad del inversor. Conviene confirmarlo con más meses de datos, ya que septiembre y octubre son meses de alto consumo.",
+  "Confirmar la potencia instalada en Deye Cloud (registra 8.0 kWp frente a 7.44 kWp del proyecto) y revisar las facturas de la distribuidora para confirmar que la medición neta se está aplicando.",
+  "Programar limpieza de paneles al menos dos veces al año."
+ ]
+}

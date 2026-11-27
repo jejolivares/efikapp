@@ -1,0 +1,43 @@
+{
+ "nombre": "Com. Brito García (Oficina)",
+ "kwp": 4.34,
+ "tarifa": null,
+ "hasta": "2026-10",
+ "plataforma": "Deye Cloud",
+ "archivo": "Informe_Gen_vs_Consumo_Brito_Garcia_Oficina.pdf",
+ "etiqueta_consumo": "Consumo de la oficina",
+ "datos_cliente": [
+  ["Cliente", "Brito García (Oficina)"],
+  ["Potencia instalada", "4.34 kWp (Deye Cloud registra 6.0 kWp)"],
+  ["Plataforma de monitoreo", "Deye Cloud, con smart meter (mide el consumo total)"],
+  ["Puesta en marcha", "Agosto 2026"]
+ ],
+ "resumen": [
+  "El sistema fotovoltaico de 4.34 kWp funciona correctamente. En septiembre y octubre 2026, los dos primeros meses completos de operación, generó 1,058 kWh, un 94.2% de la generación esperada para esos meses (1,124 kWh). Es un resultado normal para un sistema recién puesto en marcha y en época de lluvias.",
+  "En esos dos meses la oficina consumió 1,228 kWh, por lo que el sistema cubrió el 86.2% del consumo. Con medición neta quedaron 169 kWh por facturar (99 kWh en septiembre y 71 kWh en octubre); el resto del consumo lo cubrió la energía solar.",
+  "Como solo hay dos meses completos de datos, este informe es preliminar: la comparación anual se podrá hacer cuando el sistema cumpla un año de operación."
+ ],
+ "texto_grafico": [
+  "La generación de septiembre (538 kWh) y octubre (521 kWh) sigue de cerca la curva esperada, con 92.6% y 95.9% respectivamente. El consumo de la oficina se mantiene ligeramente por encima de la generación. Agosto 2026 (gris) es el mes de puesta en marcha y se excluye de las comparaciones."
+ ],
+ "texto_origen": [
+  "Durante el día la oficina usa directamente la mayor parte de lo que generan los paneles (919 kWh en septiembre y octubre); solo 140 kWh se inyectaron a la red como crédito. En la noche y en horas de poco sol la oficina toma energía de la red (309 kWh en el período), que se compensa en parte con ese crédito."
+ ],
+ "texto_meses_bajos": null,
+ "observaciones": [
+  "Agosto 2026 es el mes de puesta en marcha (285 kWh registrados) y no representa un mes completo.",
+  "La inyección a la red subió de 49 kWh en septiembre a 91 kWh en octubre, porque el consumo de octubre fue menor (591 kWh frente a 636 kWh).",
+  "No hay tarifa comercial registrada para este cliente, por lo que el informe muestra la medición neta en kWh y no el ahorro en pesos."
+ ],
+ "conclusiones": [
+  "El sistema genera según lo esperado: 94.2% en sus dos primeros meses completos.",
+  "Cubre el 86.2% del consumo de la oficina; quedan unos 85 kWh al mes por facturar.",
+  "No se observan fallas ni pérdida de rendimiento."
+ ],
+ "recomendaciones": [
+  "Programar limpieza de paneles al menos dos veces al año para mantener el rendimiento.",
+  "Confirmar la potencia instalada en Deye Cloud (registra 6.0 kWp frente a 4.34 kWp del proyecto) para que los indicadores de la plataforma sean correctos.",
+  "Confirmar la tarifa comercial y el NIC del contrato para incluir en el próximo informe el ahorro estimado en pesos.",
+  "Revisar con el cliente las facturas de la distribuidora de septiembre y octubre para confirmar que la medición neta se está aplicando."
+ ]
+}
