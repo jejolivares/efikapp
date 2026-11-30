@@ -156,6 +156,19 @@ def tabla(filas):
     return t
 
 
+def comparacion(filas):
+    st = P("cc", fontName="Helvetica", fontSize=10, leading=12.5)
+    t = Table([[Paragraph(a, st), b, cc] for a, b, cc in filas], colWidths=[A * 0.40, A * 0.30, A * 0.30])
+    t.setStyle(TableStyle([("FONT", (1, 1), (-1, -1), "Helvetica", 10.5), ("ALIGN", (1, 0), (-1, -1), "RIGHT"),
+                           ("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("LINEBELOW", (0, 0), (-1, -1), 0.4, LINEA),
+                           ("TOPPADDING", (0, 0), (-1, -1), 0), ("BOTTOMPADDING", (0, 0), (-1, -1), 1),
+                           ("FONT", (0, 0), (-1, 0), "Helvetica-Bold", 10), ("TEXTCOLOR", (1, 0), (1, -1), ROJO),
+                           ("TEXTCOLOR", (2, 0), (2, -1), VERDE),
+                           ("FONT", (1, -1), (-1, -1), "Helvetica-Bold", 12),
+                           ("BACKGROUND", (0, -1), (-1, -1), colors.HexColor("#e7eef6"))]))
+    return t
+
+
 def conclusion(texto):
     rayo = Image(os.path.join(REC, "rayo_amarillo.png"), width=0.42 * inch, height=0.5 * inch)
     t = Table([[rayo, Paragraph(texto, ST["c"])]], colWidths=[0.65 * inch, A - 0.65 * inch])
@@ -205,12 +218,10 @@ def generar(carpeta):
                      f"({n1(neto)} kWh). Esto es lo que le cobraron:")
         txt_energia = f"Energía: {f['kwh']:,} kWh (la diferencia entre lo que tomó y lo que envió)"
     else:
-        tercera = (f"{f['kwh']:,} kWh", f"Lo que le cobró {dist}<br/>(sin descontar lo enviado)", AZUL)
+        tercera = (f"{n1(neto)} kWh", f"Lo que debería cobrarle<br/>{dist} (la diferencia)", AZUL)
         texto_fac = c.get("texto_factura") or (
-            f"Su factura llegó en <b>RD${f['total']:,.2f}</b>. Este mes {dist} le cobró los {f['kwh']:,} kWh que marcó su "
-            f"contador, <b>sin descontarle</b> los {n1(s_['iny'])} kWh que sus paneles enviaron a la red: la medición neta "
-            f"todavía no aparece aplicada en su factura. Esto es lo que le cobraron:")
-        txt_energia = f"Energía: {f['kwh']:,} kWh"
+            f"Su factura llegó en <b>RD${f['total']:,.2f}</b>. {dist} le cobró {f['kwh']:,} kWh <b>sin descontarle</b> lo que "
+            f"sus paneles enviaron: la medición neta aún no está aplicada. Debió cobrarle solo la diferencia ({n1(neto)} kWh).")
     s = [Paragraph("Su factura de luz de este mes", ST["t"]),
          Paragraph(f"{c['cliente']} · {c['lugar']} (contrato {dist} {c['contrato']}) · {c['periodo']}", ST["s"]),
          Spacer(1, 5),
@@ -223,15 +234,33 @@ def generar(carpeta):
                    tercera]),
          Paragraph(f"Lo que le cobró {dist}", ST["h"]),
          Paragraph(texto_fac, ST["p"])]
-    filas = [["Cargo fijo mensual", f"RD${f['cargo_fijo']:,.2f}"],
-             [txt_energia, f"RD${f['energia']:,.2f}"]]
-    if f.get("uso_red"):
-        filas.append([f"Cargo por uso de la red (por la energía que sus paneles envían a {dist})",
-                      f"RD${f['uso_red']:,.2f}"])
-    for nombre, monto in f.get("otros", []):
-        filas.append([nombre, f"RD${monto:,.2f}"])
-    filas.append(["Total a pagar", f"RD${f['total']:,.2f}"])
-    s += [tabla(filas),
+    if mn:
+        filas = [["Cargo fijo mensual", f"RD${f['cargo_fijo']:,.2f}"],
+                 [txt_energia, f"RD${f['energia']:,.2f}"]]
+        if f.get("uso_red"):
+            filas.append([f"Cargo por uso de la red (por la energía que sus paneles envían a {dist})",
+                          f"RD${f['uso_red']:,.2f}"])
+        for nombre, monto in f.get("otros", []):
+            filas.append([nombre, f"RD${monto:,.2f}"])
+        filas.append(["Total a pagar", f"RD${f['total']:,.2f}"])
+        s.append(tabla(filas))
+    else:
+        t = tarifa(c["tarifa"])
+        e_deb = t.factura(neto) - t.fijo
+        u_deb = s_["iny"] * c.get("precio_uso_red", 4.20)
+        deb = t.fijo + e_deb + u_deb
+        cob = f["total"]
+        s += [comparacion([["", f"Lo que cobró {dist}", "Lo que debió cobrar"],
+                           ["Cargo fijo mensual", f"RD${f['cargo_fijo']:,.2f}", f"RD${t.fijo:,.2f}"],
+                           ["Energía", f"{f['kwh']:,} kWh · RD${f['energia']:,.2f}", f"{n1(neto)} kWh · RD${e_deb:,.2f}"],
+                           [f"Uso de la red ({n1(s_['iny'])} kWh × RD${c.get('precio_uso_red', 4.20):.2f})",
+                            f"RD${f.get('uso_red') or 0:,.2f}", f"RD${u_deb:,.2f}"],
+                           ["<b>Total a pagar</b>", f"RD${cob:,.2f}", f"RD${deb:,.2f}"]]),
+              Spacer(1, 2),
+              Paragraph(f"<font color='#d23c3c'><b>{dist} le cobró unos RD${cob - deb:,.2f} de más</b></font> "
+                        f"porque no le descontó la energía que sus paneles enviaron.", ST["p"])
+              if cob > deb else Paragraph("", ST["p"])]
+    s += [
           Paragraph("¿Cuánto se está ahorrando?", ST["h"]),
           barras(sin, f["total"]),
           Paragraph(f"Este mes usted se ahorró unos <b>RD${sin - f['total']:,.0f}</b> en su factura de luz.", ST["p"]),
