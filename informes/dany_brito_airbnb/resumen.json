@@ -1,0 +1,23 @@
+{
+ "cliente": "Sr. Dany Brito",
+ "lugar": "AirBNB",
+ "contrato": "6912680",
+ "distribuidora": "Edenorte",
+ "tarifa": "BTS-2",
+ "periodo": "Del 20 de octubre al 20 de noviembre de 2026",
+ "mes": "Noviembre 2026",
+ "mes_numero": 11,
+ "anio": 2026,
+ "archivo": "Resumen_Factura_AirBNB_Dany_Brito_Nov_2026.pdf",
+ "sistema": {"gen": 497.2, "cons": 826.1, "red": 462.9, "iny": 112.3},
+ "factura": {"kwh": 421, "cargo_fijo": 127.18, "energia": 4822.62, "total": 4949.80, "medicion_neta": false},
+ "historico": [
+  {"mes": "Nov", "facturado": 677}, {"mes": "Dic", "facturado": 881}, {"mes": "Ene", "facturado": 696},
+  {"mes": "Feb", "facturado": 471}, {"mes": "Mar", "facturado": 175}, {"mes": "Abr", "facturado": 576},
+  {"mes": "May", "facturado": 600}, {"mes": "Jun", "facturado": 433}, {"mes": "Jul", "facturado": 712},
+  {"mes": "Ago", "facturado": 1172},
+  {"mes": "Sep", "facturado": 331, "real": 625.1, "instalacion": true},
+  {"mes": "Oct", "facturado": 754, "real": 1004.1},
+  {"mes": "Nov", "facturado": 421, "real": 826.1}
+ ]
+}

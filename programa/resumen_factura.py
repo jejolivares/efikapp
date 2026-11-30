@@ -183,7 +183,7 @@ def generar(carpeta):
     neto = s_["red"] - s_["iny"]
     sin = tarifa(c["tarifa"]).factura(s_["cons"])
     lug = c["lugar"].lower()
-    su = "su " + lug
+    su = "su " + (lug if c["lugar"].istitle() else c["lugar"])
     hist = c["historico"]
 
     notas = c.get("notas")
@@ -197,6 +197,20 @@ def generar(carpeta):
                          f"{s_['cons']:,.0f} kWh; en {MESES[mes_num - 1]} {anio - 1} usó {hace_un_anio:,} kWh.")
 
     parecido = abs(f["kwh"] - neto) <= 0.25 * max(neto, 1)
+    mn = f.get("medicion_neta", True)
+    if mn:
+        tercera = (f"{n1(neto)} kWh", f"Diferencia: esto es lo que<br/>{dist} le cobra", AZUL)
+        texto_fac = (f"Su factura llegó en <b>RD${f['total']:,.2f}</b>. El contador de {dist} marcó una diferencia de "
+                     f"{f['kwh']:,} kWh, {'muy parecida a la' if parecido else 'y'} que midió su sistema "
+                     f"({n1(neto)} kWh). Esto es lo que le cobraron:")
+        txt_energia = f"Energía: {f['kwh']:,} kWh (la diferencia entre lo que tomó y lo que envió)"
+    else:
+        tercera = (f"{f['kwh']:,} kWh", f"Lo que le cobró {dist}<br/>(sin descontar lo enviado)", AZUL)
+        texto_fac = c.get("texto_factura") or (
+            f"Su factura llegó en <b>RD${f['total']:,.2f}</b>. Este mes {dist} le cobró los {f['kwh']:,} kWh que marcó su "
+            f"contador, <b>sin descontarle</b> los {n1(s_['iny'])} kWh que sus paneles enviaron a la red: la medición neta "
+            f"todavía no aparece aplicada en su factura. Esto es lo que le cobraron:")
+        txt_energia = f"Energía: {f['kwh']:,} kWh"
     s = [Paragraph("Su factura de luz de este mes", ST["t"]),
          Paragraph(f"{c['cliente']} · {c['lugar']} (contrato {dist} {c['contrato']}) · {c['periodo']}", ST["s"]),
          Spacer(1, 5),
@@ -206,13 +220,11 @@ def generar(carpeta):
          Spacer(1, 4),
          tarjetas([(f"{n1(s_['iny'])} kWh", f"Energía que sus paneles<br/>enviaron a {dist}", VERDE),
                    (f"{n1(s_['red'])} kWh", f"Energía que tomó<br/>de {dist}", ROJO),
-                   (f"{n1(neto)} kWh", f"Diferencia: esto es lo que<br/>{dist} le cobra", AZUL)]),
+                   tercera]),
          Paragraph(f"Lo que le cobró {dist}", ST["h"]),
-         Paragraph(f"Su factura llegó en <b>RD${f['total']:,.2f}</b>. El contador de {dist} marcó una diferencia de "
-                   f"{f['kwh']:,} kWh, {'muy parecida a la' if parecido else 'y'} que midió su sistema "
-                   f"({n1(neto)} kWh). Esto es lo que le cobraron:", ST["p"])]
+         Paragraph(texto_fac, ST["p"])]
     filas = [["Cargo fijo mensual", f"RD${f['cargo_fijo']:,.2f}"],
-             [f"Energía: {f['kwh']:,} kWh (la diferencia entre lo que tomó y lo que envió)", f"RD${f['energia']:,.2f}"]]
+             [txt_energia, f"RD${f['energia']:,.2f}"]]
     if f.get("uso_red"):
         filas.append([f"Cargo por uso de la red (por la energía que sus paneles envían a {dist})",
                       f"RD${f['uso_red']:,.2f}"])
