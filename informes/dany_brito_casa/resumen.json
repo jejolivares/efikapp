@@ -1,0 +1,23 @@
+{
+ "cliente": "Sr. Dany Brito",
+ "lugar": "Casa",
+ "contrato": "8958596",
+ "distribuidora": "Edenorte",
+ "tarifa": "BTS-1",
+ "periodo": "Del 22 de octubre al 22 de noviembre de 2026",
+ "mes": "Noviembre 2026",
+ "mes_numero": 11,
+ "anio": 2026,
+ "archivo": "Resumen_Factura_Casa_Dany_Brito_Nov_2026.pdf",
+ "sistema": {"gen": 907.5, "cons": 1062.6, "red": 430.7, "iny": 282.5},
+ "factura": {"kwh": 178, "cargo_fijo": 126.81, "energia": 1062.66, "uso_red": 1078.03, "total": 2267.50},
+ "historico": [
+  {"mes": "Nov", "facturado": 806}, {"mes": "Dic", "facturado": 708}, {"mes": "Ene", "facturado": 672},
+  {"mes": "Feb", "facturado": 689}, {"mes": "Mar", "facturado": 651}, {"mes": "Abr", "facturado": 745},
+  {"mes": "May", "facturado": 866}, {"mes": "Jun", "facturado": 923}, {"mes": "Jul", "facturado": 944},
+  {"mes": "Ago", "facturado": 1116},
+  {"mes": "Sep", "facturado": 574, "real": 1210, "instalacion": true},
+  {"mes": "Oct", "facturado": 115, "real": 1196.0},
+  {"mes": "Nov", "facturado": 178, "real": 1062.6}
+ ]
+}
