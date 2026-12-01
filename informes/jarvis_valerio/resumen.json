@@ -1,0 +1,24 @@
+{
+ "cliente": "Sr. Jarvis Valerio",
+ "lugar": "Residencia",
+ "contrato": "6506961",
+ "distribuidora": "Edenorte",
+ "tarifa": "BTS-1",
+ "periodo": "Del 2 de octubre al 2 de noviembre de 2026",
+ "mes": "Noviembre 2026",
+ "mes_numero": 11,
+ "anio": 2026,
+ "archivo": "Resumen_Factura_Jarvis_Valerio_Nov_2026.pdf",
+ "sistema": {"gen": 938.8, "cons": 1297.5, "red": 933.1, "iny": 566.2},
+ "factura": {"kwh": 481, "cargo_fijo": 126.81, "energia": 4548.23, "total": 4675.04},
+ "notas": [],
+ "historico": [
+  {"mes": "Nov", "facturado": 0}, {"mes": "Dic", "facturado": 0, "instalacion": true},
+  {"mes": "Ene", "facturado": 142, "real": 863}, {"mes": "Feb", "facturado": 105, "real": 816},
+  {"mes": "Mar", "facturado": 78, "real": 708}, {"mes": "Abr", "facturado": 0, "real": 835},
+  {"mes": "May", "facturado": 0, "real": 923}, {"mes": "Jun", "facturado": 0, "real": 1067},
+  {"mes": "Jul", "facturado": 0, "real": 1301}, {"mes": "Ago", "facturado": 231, "real": 1435},
+  {"mes": "Sep", "facturado": 179, "real": 1257}, {"mes": "Oct", "facturado": 533, "real": 1427},
+  {"mes": "Nov", "facturado": 481, "real": 1264}
+ ]
+}

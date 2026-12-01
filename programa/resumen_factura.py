@@ -213,9 +213,12 @@ def generar(carpeta):
     mn = f.get("medicion_neta", True)
     if mn:
         tercera = (f"{n1(neto)} kWh", f"Diferencia: esto es lo que<br/>{dist} le cobra", AZUL)
-        texto_fac = (f"Su factura llegó en <b>RD${f['total']:,.2f}</b>. El contador de {dist} marcó una diferencia de "
-                     f"{f['kwh']:,} kWh, {'muy parecida a la' if parecido else 'y'} que midió su sistema "
-                     f"({n1(neto)} kWh). Esto es lo que le cobraron:")
+        texto_fac = c.get("texto_factura") or (
+            f"Su factura llegó en <b>RD${f['total']:,.2f}</b>. El contador de {dist} marcó una diferencia de "
+            f"{f['kwh']:,} kWh, muy parecida a la que midió su sistema ({n1(neto)} kWh). Esto es lo que le cobraron:"
+            if parecido else
+            f"Su factura llegó en <b>RD${f['total']:,.2f}</b>. El contador de {dist} marcó una diferencia de "
+            f"{f['kwh']:,} kWh; su sistema midió {n1(neto)} kWh. Esto es lo que le cobraron:")
         txt_energia = f"Energía: {f['kwh']:,} kWh (la diferencia entre lo que tomó y lo que envió)"
     else:
         tercera = (f"{n1(neto)} kWh", f"Lo que debería cobrarle<br/>{dist} (la diferencia)", AZUL)
