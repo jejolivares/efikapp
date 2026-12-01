@@ -9,16 +9,290 @@
  "mes_numero": 11,
  "anio": 2026,
  "archivo": "Resumen_Factura_Jarvis_Valerio_Nov_2026.pdf",
- "sistema": {"gen": 938.8, "cons": 1297.5, "red": 933.1, "iny": 566.2},
- "factura": {"kwh": 481, "cargo_fijo": 126.81, "energia": 4548.23, "total": 4675.04},
+ "sistema": {
+  "gen": 938.8,
+  "cons": 1297.5,
+  "red": 933.1,
+  "iny": 566.2
+ },
+ "factura": {
+  "kwh": 481,
+  "cargo_fijo": 126.81,
+  "energia": 4548.23,
+  "total": 4675.04
+ },
  "notas": [],
  "historico": [
-  {"mes": "Nov", "facturado": 0}, {"mes": "Dic", "facturado": 0, "instalacion": true},
-  {"mes": "Ene", "facturado": 142, "real": 863}, {"mes": "Feb", "facturado": 105, "real": 816},
-  {"mes": "Mar", "facturado": 78, "real": 708}, {"mes": "Abr", "facturado": 0, "real": 835},
-  {"mes": "May", "facturado": 0, "real": 923}, {"mes": "Jun", "facturado": 0, "real": 1067},
-  {"mes": "Jul", "facturado": 0, "real": 1301}, {"mes": "Ago", "facturado": 231, "real": 1435},
-  {"mes": "Sep", "facturado": 179, "real": 1257}, {"mes": "Oct", "facturado": 533, "real": 1427},
-  {"mes": "Nov", "facturado": 481, "real": 1264}
- ]
+  {
+   "mes": "Nov",
+   "facturado": 0
+  },
+  {
+   "mes": "Dic",
+   "facturado": 0,
+   "instalacion": true
+  },
+  {
+   "mes": "Ene",
+   "facturado": 142,
+   "real": 863
+  },
+  {
+   "mes": "Feb",
+   "facturado": 105,
+   "real": 816
+  },
+  {
+   "mes": "Mar",
+   "facturado": 78,
+   "real": 708
+  },
+  {
+   "mes": "Abr",
+   "facturado": 0,
+   "real": 835
+  },
+  {
+   "mes": "May",
+   "facturado": 0,
+   "real": 923
+  },
+  {
+   "mes": "Jun",
+   "facturado": 0,
+   "real": 1067
+  },
+  {
+   "mes": "Jul",
+   "facturado": 0,
+   "real": 1301
+  },
+  {
+   "mes": "Ago",
+   "facturado": 231,
+   "real": 1435
+  },
+  {
+   "mes": "Sep",
+   "facturado": 179,
+   "real": 1257
+  },
+  {
+   "mes": "Oct",
+   "facturado": 533,
+   "real": 1427
+  },
+  {
+   "mes": "Nov",
+   "facturado": 481,
+   "real": 1264
+  }
+ ],
+ "anexo": {
+  "titulo": "Detalle mes a mes",
+  "intro": "Esta tabla compara, mes por mes, lo que midió su sistema solar con lo que le facturó Edenorte. El <b>neteo</b> es la energía que sus paneles enviaron a la red menos la que usted tomó de la red: si sale en rojo, ese mes tomó más de lo que envió.",
+  "columnas": [
+   "Mes de consumo",
+   "Mes de factura",
+   "Producido (kWh)",
+   "Consumo (kWh)",
+   "Enviado a la red (kWh)",
+   "Tomado de la red (kWh)",
+   "Neteo (kWh)",
+   "Facturado Edenorte (kWh)",
+   "Diferencia Edenorte − sistema",
+   "Horas sin internet"
+  ],
+  "anchos": [
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.09,
+   0.1,
+   0.12,
+   0.09
+  ],
+  "rojo_negativos": [
+   6
+  ],
+  "filas": [
+   [
+    "Oct 2025",
+    "Nov 2025",
+    30,
+    184,
+    8,
+    161,
+    -153,
+    0,
+    -153,
+    "0.0"
+   ],
+   [
+    "Nov 2025",
+    "Dic 2025",
+    96,
+    275,
+    50,
+    231,
+    -181,
+    0,
+    -181,
+    "0.0"
+   ],
+   [
+    "Dic 2025",
+    "Ene 2026",
+    855,
+    863,
+    528,
+    545,
+    -17,
+    142,
+    125,
+    "13.1"
+   ],
+   [
+    "Ene 2026",
+    "Feb 2026",
+    854,
+    816,
+    550,
+    520,
+    30,
+    105,
+    105,
+    "0.0"
+   ],
+   [
+    "Feb 2026",
+    "Mar 2026",
+    801,
+    708,
+    535,
+    450,
+    85,
+    78,
+    78,
+    "0.0"
+   ],
+   [
+    "Mar 2026",
+    "Abr 2026",
+    1084,
+    835,
+    748,
+    508,
+    240,
+    0,
+    0,
+    "24.2"
+   ],
+   [
+    "Abr 2026",
+    "May 2026",
+    1147,
+    923,
+    807,
+    590,
+    217,
+    0,
+    0,
+    "23.8"
+   ],
+   [
+    "May 2026",
+    "Jun 2026",
+    1374,
+    1067,
+    958,
+    660,
+    298,
+    0,
+    0,
+    "7.0"
+   ],
+   [
+    "Jun 2026",
+    "Jul 2026",
+    1207,
+    1301,
+    726,
+    828,
+    -102,
+    0,
+    -102,
+    "0.0"
+   ],
+   [
+    "Jul 2026",
+    "Ago 2026",
+    1283,
+    1435,
+    748,
+    908,
+    -160,
+    231,
+    71,
+    "2.9"
+   ],
+   [
+    "Ago 2026",
+    "Sep 2026",
+    1258,
+    1257,
+    767,
+    773,
+    -6,
+    179,
+    173,
+    "5.5"
+   ],
+   [
+    "Sep 2026",
+    "Oct 2026",
+    1124,
+    1427,
+    661,
+    982,
+    -321,
+    533,
+    212,
+    "0.6"
+   ],
+   [
+    "Oct 2026",
+    "Nov 2026",
+    914,
+    1264,
+    552,
+    908,
+    -356,
+    481,
+    125,
+    "2.2"
+   ]
+  ],
+  "total": [
+   "Total",
+   "",
+   12027,
+   12355,
+   7638,
+   8064,
+   -426,
+   1749,
+   453,
+   "79.3"
+  ],
+  "notas": [
+   "<b>Diferencia Edenorte − sistema:</b> los kWh que facturó Edenorte menos los que debió facturar según lo que midió su sistema ese mes. Si es positiva, Edenorte facturó más de lo que midió su sistema.",
+   "<b>Internet:</b> el equipo de monitoreo estuvo conectado prácticamente todo el tiempo. Ningún día quedó sin datos; las horas sin internet fueron cortes cortos y no afectan las cifras, porque el inversor guarda el total de cada día.",
+   "Octubre y noviembre de 2025 son anteriores a que el sistema entrara a operar completo (inicios de diciembre 2025).",
+   "Cada mes va del día 2 al día 1 del mes siguiente, igual que las lecturas de Edenorte."
+  ]
+ }
 }
