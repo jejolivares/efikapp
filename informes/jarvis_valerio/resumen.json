@@ -120,30 +120,6 @@
   ],
   "filas": [
    [
-    "Oct 2025",
-    "Nov 2025",
-    30,
-    184,
-    8,
-    161,
-    -153,
-    0,
-    -153,
-    "0.0"
-   ],
-   [
-    "Nov 2025",
-    "Dic 2025",
-    96,
-    275,
-    50,
-    231,
-    -181,
-    0,
-    -181,
-    "0.0"
-   ],
-   [
     "Dic 2025",
     "Ene 2026",
     855,
@@ -279,19 +255,18 @@
   "total": [
    "Total",
    "",
-   12027,
-   12355,
-   7638,
-   8064,
-   -426,
+   11901,
+   11896,
+   7580,
+   7672,
+   -92,
    1749,
-   453,
+   787,
    "79.3"
   ],
   "notas": [
    "<b>Diferencia Edenorte − sistema:</b> los kWh que facturó Edenorte menos los que debió facturar según lo que midió su sistema ese mes. Si es positiva, Edenorte facturó más de lo que midió su sistema.",
    "<b>Internet:</b> el equipo de monitoreo estuvo conectado prácticamente todo el tiempo. Ningún día quedó sin datos; las horas sin internet fueron cortes cortos y no afectan las cifras, porque el inversor guarda el total de cada día.",
-   "Octubre y noviembre de 2025 son anteriores a que el sistema entrara a operar completo (inicios de diciembre 2025).",
    "Cada mes va del día 2 al día 1 del mes siguiente, igual que las lecturas de Edenorte."
   ]
  }
