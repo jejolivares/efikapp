@@ -27,7 +27,7 @@ from reportlab.lib import colors
 from reportlab.lib.pagesizes import letter
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import inch
-from reportlab.platypus import Image, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+from reportlab.platypus import Image, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 REC = os.path.join(AQUI, "recursos")
@@ -169,6 +169,43 @@ def comparacion(filas):
     return t
 
 
+def anexo(ax):
+    """Pagina extra con un cuadro mes a mes. ax: {titulo, intro, columnas, filas, total?, rojo_negativos: [i], notas}."""
+    cols = ax["columnas"]
+    sth = P("ah", fontName="Helvetica-Bold", fontSize=7.6, leading=9, textColor=colors.white, alignment=1)
+    std = P("ad", fontName="Helvetica", fontSize=8, leading=9.5, alignment=1)
+    rojos = set(ax.get("rojo_negativos", []))
+
+    def celda(v, j, negrita=False):
+        if isinstance(v, (int, float)):
+            txt = f"{v:,.0f}"
+            if j in rojos and v < 0:
+                txt = f"<font color='#d23c3c'>{txt}</font>"
+        else:
+            txt = str(v)
+        return Paragraph(f"<b>{txt}</b>" if negrita else txt, std)
+
+    datos = [[Paragraph(h, sth) for h in cols]] + [[celda(v, j) for j, v in enumerate(f)] for f in ax["filas"]]
+    if ax.get("total"):
+        datos.append([celda(v, j, True) for j, v in enumerate(ax["total"])])
+    anchos = ax.get("anchos") or [A / len(cols)] * len(cols)
+    t = Table(datos, colWidths=[A * w for w in anchos] if ax.get("anchos") else anchos, repeatRows=1)
+    est = [("BACKGROUND", (0, 0), (-1, 0), AZUL), ("GRID", (0, 0), (-1, -1), 0.4, LINEA),
+           ("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("TOPPADDING", (0, 0), (-1, -1), 2), ("BOTTOMPADDING", (0, 0), (-1, -1), 2),
+           ("LEFTPADDING", (0, 0), (-1, -1), 2), ("RIGHTPADDING", (0, 0), (-1, -1), 2),
+           ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, FONDO])]
+    if ax.get("total"):
+        est.append(("BACKGROUND", (0, -1), (-1, -1), colors.HexColor("#e7eef6")))
+    t.setStyle(TableStyle(est))
+    out = [Paragraph(ax["titulo"], ST["t"])]
+    if ax.get("intro"):
+        out += [Spacer(1, 4), Paragraph(ax["intro"], ST["p"])]
+    out += [Spacer(1, 6), t, Spacer(1, 8)]
+    for n in ax.get("notas", []):
+        out.append(Paragraph(n, ST["p"]))
+    return out
+
+
 def conclusion(texto):
     rayo = Image(os.path.join(REC, "rayo_amarillo.png"), width=0.42 * inch, height=0.5 * inch)
     t = Table([[rayo, Paragraph(texto, ST["c"])]], colWidths=[0.65 * inch, A - 0.65 * inch])
@@ -279,6 +316,8 @@ def generar(carpeta):
     doc = SimpleDocTemplate(ruta, pagesize=letter, leftMargin=0.75 * inch, rightMargin=0.75 * inch,
                             topMargin=1.27 * inch, bottomMargin=0.68 * inch,
                             title=f"Resumen de su sistema solar - {c['lugar']} {c['cliente']}", author="Éfika Ingeniería")
+    if c.get("anexo"):
+        s += [PageBreak()] + anexo(c["anexo"])
     doc.build(s, onFirstPage=marco(c["mes"]), onLaterPages=marco(c["mes"]))
     print(ruta)
     print(f"Sin paneles: RD${sin:,.2f} · Factura: RD${f['total']:,.2f} · Ahorro: RD${sin - f['total']:,.2f}")
